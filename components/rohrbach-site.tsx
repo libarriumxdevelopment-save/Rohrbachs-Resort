@@ -89,6 +89,7 @@ const accommodations = [
     name: 'Stone House',
     tagline: 'Spacious Comfort by the Beach',
     description: 'Located right at the main beach area, perfect for families and large groups.',
+    image: '/images/resort/bed_1.webp',
     features: ['Capacity: 15 persons', '1 Comfort Room', '2 Air-conditioned rooms', 'Outdoor dining area', 'Small kiddie pool'],
     price: 'From family stays',
     accent: 'from-[#164E63] to-[#0F766E]',
@@ -97,6 +98,7 @@ const accommodations = [
     name: 'Parola House',
     tagline: 'A Cozy Private Getaway',
     description: 'Located approximately 80 meters from the main beach area. Perfect for couples, small families, or small groups.',
+    image: '/images/resort/outside_view1.webp',
     features: ['Capacity: 2–4 persons', '1 Comfort Room', '1 Air-conditioned room', 'Kitchen and dining area', 'Living room'],
     price: 'Private stay',
     accent: 'from-[#315C45] to-[#0F766E]',
@@ -105,6 +107,7 @@ const accommodations = [
     name: 'Villa',
     tagline: 'Your Own Private Beachfront Escape',
     description: 'Located right at the beachfront with its own separate beach area.',
+    image: '/images/resort/outside_view2.webp',
     features: ['2 Comfort Rooms', '2 Air-conditioned rooms', '1 Non-air-conditioned room', 'Outdoor dining area', 'Sofa set'],
     price: 'Premium beachfront',
     accent: 'from-[#D6B477] to-[#164E63]',
@@ -127,18 +130,33 @@ const campingOptions = [
 ];
 
 const galleryImages = [
-  { src: '/images/resort-signage.jpg', alt: 'Rohrbach\'s Beach Resort boat signage' },
-  { src: '/images/resort-exterior.jpg', alt: 'Rohrbach\'s Beach Resort exterior' },
-  { src: '/images/beach-overview.jpg', alt: 'Aerial beach view over the resort' },
-  { src: '/images/stone-house.jpg', alt: 'Stone House at the beachfront' },
-  { src: '/images/resort-exterior.jpg', alt: 'Beach resort facade' },
-  { src: '/images/beach-overview.jpg', alt: 'Sea and coastline' },
+  { src: '/images/resort/drone_view3.webp', alt: 'Aerial view of Rohrbach’s beachfront, observation tower, and boats' },
+  { src: '/images/resort/beach_view1.webp', alt: 'White sand beach and clear water at Rohrbach’s Beach Resort' },
+  { src: '/images/resort/outside_view2.webp', alt: 'Resort house nestled among tropical trees' },
+  { src: '/images/resort/dining_view1.webp', alt: 'Beachfront dining area at sunset' },
+  { src: '/images/resort/camp_view1.webp', alt: 'Tent set up on the beach beneath the trees' },
+  { src: '/images/resort/bed_1.webp', alt: 'King-size bed in a stone-walled guest room' },
+  { src: '/images/resort/bed_2.webp', alt: 'Spacious air-conditioned bedroom with two beds' },
+  { src: '/images/resort/bed_3.webp', alt: 'Guest bedroom with comfortable bedding' },
+  { src: '/images/resort/bed_4.webp', alt: 'Bright guest room with a large bed' },
+  { src: '/images/resort/bed_5.webp', alt: 'Bedroom with a view toward the coast' },
+  { src: '/images/resort/bed_6.webp', alt: 'Comfortable bedroom at the resort' },
+  { src: '/images/resort/bathroom_view1.webp', alt: 'Guest bathroom at Rohrbach’s Beach Resort' },
+  { src: '/images/resort/living_room_view1.webp', alt: 'Spacious villa bedroom and sitting area' },
+  { src: '/images/resort/kithcer_1.webp', alt: 'Guest kitchen with cooking and dining essentials' },
+  { src: '/images/resort/dining_view2.webp', alt: 'Outdoor table set beside the beach' },
+  { src: '/images/resort/food_view1.webp', alt: 'Food served at the resort' },
+  { src: '/images/resort/boat_1.webp', alt: 'Boat available for island-hopping trips' },
+  { src: '/images/resort/drone_view1.webp', alt: 'Aerial view of the white-sand beachfront and observation tower' },
+  { src: '/images/resort/drone_view2.webp', alt: 'Island-hopping boat on clear blue water' },
+  { src: '/images/resort/outside_view1.webp', alt: 'Stone steps leading to a tropical resort house' },
+  { src: '/images/resort/banner_view1.webp', alt: 'Rohrbach’s Beach Resort sign among tropical greenery' },
 ];
 
 const guestInfo = [
   'Pets are allowed.',
   'Additional person: ₱500 per person.',
-  'No entrance fee for overnight guests.',
+  'No entrance fee when renting a house or staying overnight.',
   'No corkage fee.',
   'Guests may bring their own food.',
   'Children aged 12 and below are free of entrance fee.',
@@ -147,13 +165,14 @@ const guestInfo = [
 ];
 
 const accommodationInclusions = [
-  'Bed linen',
+  'King-size beds and bed linen',
   'Towels',
   'Extra mattress if needed',
-  'Kitchen',
+  'Fully equipped kitchen',
   'Gas stove',
   'Dishes and cutlery',
-  'Refrigerator',
+  'Large refrigerator',
+  'Spacious rooms',
 ];
 
 const sectionFade = {
@@ -308,7 +327,7 @@ export default function RohrbachSite() {
       <section id="home" className="relative isolate overflow-hidden">
         <div className="absolute inset-0">
           <Image
-            src="/images/resort-exterior.jpg"
+            src="/images/resort/drone_view3.webp"
             alt="Rohrbach's Beach Resort exterior"
             fill
             priority
@@ -328,11 +347,11 @@ export default function RohrbachSite() {
           >
             <span className="eyebrow">Sipalay City, Negros Occidental</span>
             <h1 className="mt-6 text-5xl font-bold leading-[0.95] sm:text-6xl lg:text-7xl">
-              Escape to Paradise in Sipalay
+            Welcome to Rohrbach&apos;s Beach Resort
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/80">
-              Experience the beauty of tropical living at Rohrbach&apos;s Beach Resort. Enjoy crystal-clear waters, peaceful surroundings,
-              beachfront dining, and unforgettable island adventures.
+            Escape the everyday at our charming beachside retreat in Sipalay City, Negros Occidental. Unwind by crystal-clear waters,
+            share a meal by the shore, and make time for an island adventure.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row">
               <a
@@ -399,7 +418,7 @@ export default function RohrbachSite() {
             className="relative overflow-hidden rounded-[32px] shadow-soft"
           >
             <div className="relative h-[520px]">
-              <Image src="/images/beach-overview.jpg" alt="Beachfront resort overview" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+              <Image src="/images/resort/beach_view1.webp" alt="White sand beachfront at Rohrbach's Beach Resort" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0e2f35]/70 via-transparent to-transparent" />
             </div>
           </motion.div>
@@ -472,10 +491,10 @@ export default function RohrbachSite() {
               >
                 <div className={`relative h-64 bg-gradient-to-br ${stay.accent}`}>
                   <Image
-                    src="/images/stone-house.jpg"
+                    src={stay.image}
                     alt={stay.name}
                     fill
-                    className="object-cover mix-blend-luminosity opacity-75"
+                    className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
                   <div className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-ocean">
@@ -571,7 +590,7 @@ export default function RohrbachSite() {
             className="overflow-hidden rounded-[30px] shadow-soft"
           >
             <div className="relative h-[560px]">
-              <Image src="/images/beach-overview.jpg" alt="Camping under the stars by the beach" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 55vw" />
+              <Image src="/images/resort/camp_view1.webp" alt="Tent set up on the beach beneath the trees" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 55vw" />
             </div>
           </motion.div>
 
@@ -625,6 +644,7 @@ export default function RohrbachSite() {
                 key={`${image.src}-${index}`}
                 type="button"
                 onClick={() => openGallery(index)}
+                aria-label={`View photo: ${image.alt}`}
                 className="group relative mb-5 block w-full overflow-hidden rounded-[24px] shadow-soft"
               >
                 <div className="relative h-[280px]">
@@ -842,7 +862,7 @@ export default function RohrbachSite() {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Contact</p>
             <div className="mt-5 space-y-3 text-slate-600">
               <a href={`tel:${phoneNumber}`} className="block hover:text-ocean">{phoneDisplay}</a>
-              <p>Sitio Opao, Sipalay City, Negros Occidental</p>
+              <p>Sitio Opao, Brgy. IV, Sipalay City, Negros Occidental</p>
               <a href="https://www.facebook.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-ocean">
                 <Facebook size={18} /> Facebook
               </a>
@@ -853,14 +873,19 @@ export default function RohrbachSite() {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Location</p>
             <div className="mt-5 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
               <div className="relative h-40 w-full">
-                <Image src="/images/beach-overview.jpg" alt="Map area of the resort" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 25vw" />
+                <Image src="/images/resort/drone_view3.webp" alt="Aerial view of the resort coastline" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 25vw" />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="container-shell mt-8 border-t border-slate-200 pt-5 text-center text-sm text-slate-500">
-          © 2025 Rohrbach&apos;s Beach Resort. All rights reserved.
+        <div className="container-shell mt-8 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-5 text-center text-sm text-slate-500 sm:flex-row sm:text-left">
+          <p>© 2026 Rohrbach&apos;s Beach Resort. All rights reserved.</p>
+          <nav aria-label="Legal navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <a href="/privacy-policy" className="transition hover:text-ocean">Privacy Policy</a>
+            <a href="/terms-of-service" className="transition hover:text-ocean">Terms &amp; Refunds</a>
+            <a href="/cookie-policy" className="transition hover:text-ocean">Cookie Policy</a>
+          </nav>
         </div>
       </footer>
 
