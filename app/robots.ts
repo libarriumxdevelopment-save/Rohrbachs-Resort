@@ -1,11 +1,13 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl, siteUrlFor } from '@/lib/site-url';
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
-      allow: '/',
+      allow: siteUrl ? '/' : undefined,
+      disallow: siteUrl ? ['/api/'] : '/',
     },
-    sitemap: 'https://rohrbachsbeachresort.com/sitemap.xml',
+    sitemap: siteUrlFor('/sitemap.xml'),
   };
 }

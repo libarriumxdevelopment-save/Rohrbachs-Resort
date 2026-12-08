@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalSection } from '@/components/legal-page';
+import { siteUrlFor } from '@/lib/site-url';
+
+const canonicalUrl = siteUrlFor('/privacy-policy');
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     "Learn how Rohrbach's Beach Resort handles booking inquiries and personal information under the Philippine Data Privacy Act of 2012.",
-  alternates: { canonical: '/privacy-policy' },
+  alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
 };
 
 const sections: LegalSection[] = [
@@ -20,7 +23,7 @@ const sections: LegalSection[] = [
     heading: 'Information we handle and how the inquiry form works',
     paragraphs: [
       'The inquiry form asks for your name, phone number, check-in and check-out dates, guest count, preferred accommodation, and any message you choose to add.',
-      'The form does not submit these details to a resort server. When you select “Send Inquiry,” your device opens its messaging app with a text prepared for the resort. You decide whether to send it. The resort receives the information only if you send the message or provide it through a call or another direct contact.',
+      'Submitting the form stores your booking request in Supabase and queues an email to the resort through its email provider. Staff use your phone number to follow up.',
       'Your device, mobile carrier, messaging provider, and the website hosting provider may process technical information under their own privacy terms when you use their services.',
     ],
   },

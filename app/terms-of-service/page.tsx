@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import LegalPage, { type LegalSection } from '@/components/legal-page';
+import { siteUrlFor } from '@/lib/site-url';
+
+const canonicalUrl = siteUrlFor('/terms-of-service');
 
 export const metadata: Metadata = {
   title: 'Terms of Service & Refund Policy',
   description:
     "Read Rohrbach's Beach Resort booking, guest, cancellation, and refund terms for stays in Sipalay City, Negros Occidental.",
-  alternates: { canonical: '/terms-of-service' },
+  alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
 };
 
 const sections: LegalSection[] = [
@@ -36,20 +39,18 @@ const sections: LegalSection[] = [
   {
     heading: 'Cancellation and refund policy',
     paragraphs: [
-      'The following schedule applies to amounts paid toward a confirmed accommodation booking, unless different terms are clearly stated and agreed in the written booking confirmation:',
+      'Cancellation deadlines, any applicable refund amount, and refund timing will be stated in your written booking confirmation before payment. Please review those terms and contact the resort if they are missing or unclear. The resort does not apply an undisclosed cancellation fee.',
     ],
     bullets: [
-      <>Cancellation at least <strong>7 days before check-in</strong>: refund of 100% of the amount paid.</>,
-      <>Cancellation <strong>3 to 6 days before check-in</strong>: refund of 50% of the amount paid.</>,
-      <>Cancellation <strong>less than 72 hours before check-in</strong>, or a no-show: no refund.</>,
-      <>If the resort cancels or cannot provide the confirmed accommodation, you may choose a new date subject to availability or receive a full refund of amounts paid for the affected booking.</>,
+      'For a guest-requested cancellation, the refund and deadline confirmed in writing for that booking apply.',
+      'If the resort cancels or cannot provide the confirmed accommodation, you may choose a new date subject to availability or receive a full refund of amounts paid for the affected booking.',
     ],
   },
   {
     heading: 'How to request a cancellation or refund',
     paragraphs: [
       'Call or text 0997 196 6647 as soon as possible. Include the booking name, stay dates, and the phone number used for the reservation. The cancellation time is when the resort receives your request.',
-      'Approved refunds are returned through the original payment method where practical and processed within 10 business days. Your bank, e-wallet, or payment provider may take additional time to post the funds. Date changes are subject to availability and may change the price.',
+      'The resort will confirm the amount, payment method, and processing timeframe when it approves a refund. Banks and e-wallet providers may take additional time to post the funds. Date changes are subject to availability and may change the price.',
     ],
   },
   {

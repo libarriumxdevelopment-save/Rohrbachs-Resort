@@ -1,0 +1,17 @@
+name: Booking notification check
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Process pending notifications
+        env:
+          SITE_URL: ${{ vars.BOOKING_SITE_URL }}
+          TOKEN: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$TOKEN"
+          curl --proto '=https' --fail --silent --show-error --max-time 180 --retry 2 -H "Authorization: Bearer $TOKEN" "${SITE_URL%/}/api/booking-maintenance"

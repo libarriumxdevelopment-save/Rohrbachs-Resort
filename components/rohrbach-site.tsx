@@ -1,19 +1,17 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import BookingForm from './booking-form';
+import ContactChat from './contact-chat';
+import { resortPhone as phoneNumber, directions as mapUrl } from '@/lib/guest-dashboard';
+import { MotionConfig, motion } from 'framer-motion';
 import {
-  ArrowRight,
   Baby,
-  BedDouble,
   Car,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
   Clock3,
   Compass,
-  Facebook,
   Fish,
-  Flame,
   House,
   Landmark,
   MapPin,
@@ -24,15 +22,14 @@ import {
   ShoppingBag,
   Sparkles,
   TentTree,
-  Trees,
   UtensilsCrossed,
   Waves,
   X,
 } from 'lucide-react';
-import { ChangeEvent, FormEvent, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const navItems = [
-  { label: 'Home', href: '#home' },
+  { label: 'Dashboard', href: '/dashboard' },
   { label: 'About', href: '#about' },
   { label: 'Amenities', href: '#amenities' },
   { label: 'Accommodations', href: '#accommodations' },
@@ -180,72 +177,37 @@ const sectionFade = {
   visible: { opacity: 1, y: 0 },
 };
 
-const phoneNumber = '09971966647';
 const phoneDisplay = '0997 196 6647';
-const mapUrl =
-  'https://www.google.com/maps/search/?api=1&query=Rohrbach%27s+Beach+Resort+Sitio+Opao+Brgy.+IV+Sipalay+City+Negros+Occidental';
-
-const formatGuestMessage = (data: Record<string, string>) => {
-  return [
-    'Hello Rohrbach\'s Beach Resort team,',
-    '',
-    'I would like to inquire about a reservation. Here are my details:',
-    `Guest Name: ${data.name}`,
-    `Contact Number: ${data.phone}`,
-    `Check-in Date: ${data.checkIn}`,
-    `Check-out Date: ${data.checkOut}`,
-    `Number of Guests: ${data.guests}`,
-    `Preferred Accommodation: ${data.accommodation}`,
-    `Additional Message: ${data.message || 'None'}`,
-    '',
-    'Please let me know availability and rates. Thank you!',
-  ].join('\n');
-};
 
 export default function RohrbachSite() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    checkIn: '',
-    checkOut: '',
-    guests: '',
-    accommodation: 'Stone House',
-    message: '',
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
-  const handleInputChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = event.target;
-    setFormData((current) => ({ ...current, [name]: value }));
-    setErrors((current) => ({ ...current, [name]: '' }));
-  };
-
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-
-    const nextErrors: Record<string, string> = {};
-    if (!formData.name.trim()) nextErrors.name = 'Guest name is required.';
-    if (!formData.phone.trim()) nextErrors.phone = 'Contact number is required.';
-    if (!formData.checkIn) nextErrors.checkIn = 'Check-in date is required.';
-    if (!formData.checkOut) nextErrors.checkOut = 'Check-out date is required.';
-    if (!formData.guests.trim()) nextErrors.guests = 'Number of guests is required.';
-    if (!formData.accommodation.trim()) nextErrors.accommodation = 'Preferred accommodation is required.';
-
-    if (formData.checkIn && formData.checkOut && formData.checkIn > formData.checkOut) {
-      nextErrors.checkOut = 'Check-out must be after check-in.';
+  const galleryTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const galleryDialogRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (galleryIndex === null) {
+      galleryTriggerRef.current?.focus();
+      return;
     }
 
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    galleryDialogRef.current?.focus();
+  }, [galleryIndex]);
 
-    const inquiry = formatGuestMessage(formData);
-    const smsLink = `sms:${phoneNumber}?body=${encodeURIComponent(inquiry)}`;
-    window.location.href = smsLink;
+  useEffect(() => {
+    if (galleryIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [galleryIndex]);
+
+  const openGallery = (index: number, trigger: HTMLButtonElement) => {
+    galleryTriggerRef.current = trigger;
+    setGalleryIndex(index);
   };
-
-  const openGallery = (index: number) => setGalleryIndex(index);
   const closeGallery = () => setGalleryIndex(null);
   const canGoPrev = galleryIndex !== null && galleryIndex > 0;
   const canGoNext = galleryIndex !== null && galleryIndex < galleryImages.length - 1;
@@ -258,8 +220,44 @@ export default function RohrbachSite() {
     if (galleryIndex !== null && canGoNext) setGalleryIndex(galleryIndex + 1);
   };
 
+  const handleGalleryKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeGallery();
+      return;
+    }
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setGalleryIndex((current) => current === null ? null : Math.max(current - 1, 0));
+      return;
+    }
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setGalleryIndex((current) => current === null ? null : Math.min(current + 1, galleryImages.length - 1));
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)');
+      const firstButton = buttons[0];
+      const lastButton = buttons[buttons.length - 1];
+
+      if (event.shiftKey && (document.activeElement === firstButton || document.activeElement === event.currentTarget)) {
+        event.preventDefault();
+        lastButton?.focus();
+      } else if (!event.shiftKey && (document.activeElement === lastButton || document.activeElement === event.currentTarget)) {
+        event.preventDefault();
+        firstButton?.focus();
+      }
+    }
+  };
+
   return (
-    <main className="bg-cream text-slate-800">
+    <MotionConfig reducedMotion="user">
+    {galleryIndex === null && <ContactChat/>}
+    <a href="#main-content" className="skip-link">Skip to main content</a>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0B2F3A]/80 backdrop-blur-md">
         <div className="container-shell flex items-center justify-between py-4">
           <a href="#home" className="flex items-center gap-3 text-white">
@@ -282,7 +280,7 @@ export default function RohrbachSite() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <a
-              href="#contact"
+              href="/book"
               className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-ocean"
             >
               Book Now
@@ -294,13 +292,15 @@ export default function RohrbachSite() {
             onClick={() => setMobileOpen((value) => !value)}
             className="inline-flex items-center justify-center rounded-full border border-white/20 p-2 text-white lg:hidden"
             aria-label="Toggle mobile menu"
+            aria-controls="mobile-navigation"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-white/10 bg-[#0B2F3A]/95 lg:hidden">
+          <div id="mobile-navigation" className="border-t border-white/10 bg-[#0B2F3A]/95 lg:hidden">
             <div className="container-shell flex flex-col gap-4 py-4 text-sm text-white/80">
               {navItems.map((item) => (
                 <a
@@ -313,7 +313,7 @@ export default function RohrbachSite() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href="/book"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gold px-4 py-3 font-semibold text-[#1B2F36]"
               >
@@ -324,6 +324,7 @@ export default function RohrbachSite() {
         )}
       </header>
 
+    <main id="main-content" tabIndex={-1} className="bg-cream text-slate-800">
       <section id="home" className="relative isolate overflow-hidden">
         <div className="absolute inset-0">
           <Image
@@ -361,7 +362,7 @@ export default function RohrbachSite() {
                 Explore Accommodations
               </a>
               <a
-                href="#contact"
+                href="/book"
                 className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/5 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
               >
                 Book Your Stay
@@ -520,10 +521,10 @@ export default function RohrbachSite() {
                   </ul>
 
                   <a
-                    href="#contact"
+                    href={`/book?stay=${encodeURIComponent(stay.name)}`}
                     className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ocean px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123d4d]"
                   >
-                    Inquire Now <ArrowRight size={18} />
+                    Inquire about this stay
                   </a>
                 </div>
               </motion.article>
@@ -569,8 +570,8 @@ export default function RohrbachSite() {
                 Contact the resort to confirm the best accommodation setup for your group and preferred dates.
               </p>
             </div>
-            <a
-              href="#contact"
+              <a
+              href="/book"
               className="inline-flex items-center justify-center rounded-full bg-gold px-6 py-3 font-semibold text-[#1B2F36] transition hover:bg-[#e9c678]"
             >
               Reserve Your Stay
@@ -643,7 +644,7 @@ export default function RohrbachSite() {
               <button
                 key={`${image.src}-${index}`}
                 type="button"
-                onClick={() => openGallery(index)}
+                onClick={(event) => openGallery(index, event.currentTarget)}
                 aria-label={`View photo: ${image.alt}`}
                 className="group relative mb-5 block w-full overflow-hidden rounded-[24px] shadow-soft"
               >
@@ -768,65 +769,10 @@ export default function RohrbachSite() {
             viewport={{ once: true, amount: 0.2 }}
             variants={sectionFade}
             transition={{ duration: 0.45 }}
-            className="rounded-[30px] bg-[#F7F5F1] p-6 text-slate-800 shadow-soft"
+            id="booking" style={{scrollMarginTop: "6rem"}} className="rounded-[30px] bg-[#F7F5F1] p-6 text-slate-800 shadow-soft"
           >
-            <h3 className="text-2xl font-bold text-ocean">Send an Inquiry</h3>
-            <form className="mt-6 grid gap-5" noValidate onSubmit={handleSubmit}>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="mb-2 block text-sm font-medium text-slate-700">Guest name</label>
-                  <input id="name" name="name" type="text" value={formData.name} onChange={handleInputChange} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" aria-invalid={Boolean(errors.name)} />
-                  {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
-                </div>
-
-                <div>
-                  <label htmlFor="phone" className="mb-2 block text-sm font-medium text-slate-700">Contact number</label>
-                  <input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleInputChange} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" aria-invalid={Boolean(errors.phone)} />
-                  {errors.phone && <p className="mt-1 text-sm text-red-500">{errors.phone}</p>}
-                </div>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="checkIn" className="mb-2 block text-sm font-medium text-slate-700">Check-in date</label>
-                  <input id="checkIn" name="checkIn" type="date" value={formData.checkIn} onChange={handleInputChange} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" aria-invalid={Boolean(errors.checkIn)} />
-                  {errors.checkIn && <p className="mt-1 text-sm text-red-500">{errors.checkIn}</p>}
-                </div>
-
-                <div>
-                  <label htmlFor="checkOut" className="mb-2 block text-sm font-medium text-slate-700">Check-out date</label>
-                  <input id="checkOut" name="checkOut" type="date" value={formData.checkOut} onChange={handleInputChange} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" aria-invalid={Boolean(errors.checkOut)} />
-                  {errors.checkOut && <p className="mt-1 text-sm text-red-500">{errors.checkOut}</p>}
-                </div>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="guests" className="mb-2 block text-sm font-medium text-slate-700">Number of guests</label>
-                  <input id="guests" name="guests" type="number" min="1" value={formData.guests} onChange={handleInputChange} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" aria-invalid={Boolean(errors.guests)} />
-                  {errors.guests && <p className="mt-1 text-sm text-red-500">{errors.guests}</p>}
-                </div>
-
-                <div>
-                  <label htmlFor="accommodation" className="mb-2 block text-sm font-medium text-slate-700">Preferred accommodation</label>
-                  <select id="accommodation" name="accommodation" value={formData.accommodation} onChange={handleInputChange} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" aria-invalid={Boolean(errors.accommodation)}>
-                    <option>Stone House</option>
-                    <option>Parola House</option>
-                    <option>Villa</option>
-                  </select>
-                  {errors.accommodation && <p className="mt-1 text-sm text-red-500">{errors.accommodation}</p>}
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="message" className="mb-2 block text-sm font-medium text-slate-700">Additional message</label>
-                <textarea id="message" name="message" value={formData.message} onChange={handleInputChange} rows={4} className="w-full rounded-xl border border-[#D8DDE0] bg-white px-4 py-3 outline-none focus:border-ocean" />
-              </div>
-
-              <button type="submit" className="inline-flex items-center justify-center rounded-full bg-ocean px-6 py-3 font-semibold text-white transition hover:bg-[#123d4d]">
-                Send Inquiry
-              </button>
-            </form>
+            <h3 className="text-2xl font-bold text-ocean">Request a stay</h3>
+            <BookingForm/> 
           </motion.div>
         </div>
       </section>
@@ -863,19 +809,19 @@ export default function RohrbachSite() {
             <div className="mt-5 space-y-3 text-slate-600">
               <a href={`tel:${phoneNumber}`} className="block hover:text-ocean">{phoneDisplay}</a>
               <p>Sitio Opao, Brgy. IV, Sipalay City, Negros Occidental</p>
-              <a href="https://www.facebook.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-ocean">
-                <Facebook size={18} /> Facebook
+              <a href={`sms:${phoneNumber}`} className="inline-flex items-center gap-2 hover:text-ocean">
+                <MessageSquareText size={18} /> Text for bookings
               </a>
             </div>
           </div>
 
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ocean">Location</p>
-            <div className="mt-5 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+            <a href={mapUrl} target="_blank" rel="noreferrer" aria-label="Get directions to Rohrbach's Beach Resort" className="mt-5 block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:ring-2 hover:ring-teal">
               <div className="relative h-40 w-full">
                 <Image src="/images/resort/drone_view3.webp" alt="Aerial view of the resort coastline" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 25vw" />
               </div>
-            </div>
+            </a>
           </div>
         </div>
 
@@ -890,9 +836,20 @@ export default function RohrbachSite() {
       </footer>
 
       {galleryIndex !== null && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0c1d22]/90 p-4">
-          <div className="relative w-full max-w-5xl rounded-[28px] border border-white/10 bg-[#0f2730] p-3 shadow-2xl">
-            <button type="button" onClick={closeGallery} className="absolute right-4 top-4 z-10 rounded-full bg-black/40 p-2 text-white">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0c1d22]/90 p-4" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) closeGallery();
+        }}>
+          <div
+            ref={galleryDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gallery-dialog-title"
+            tabIndex={-1}
+            onKeyDown={handleGalleryKeyDown}
+            className="relative w-full max-w-5xl rounded-[28px] border border-white/10 bg-[#0f2730] p-3 shadow-2xl"
+          >
+            <h2 id="gallery-dialog-title" className="sr-only">Resort photo gallery</h2>
+            <button type="button" onClick={closeGallery} aria-label="Close gallery" className="absolute right-4 top-4 z-10 rounded-full bg-black/40 p-2 text-white">
               <X size={18} />
             </button>
 
@@ -901,17 +858,18 @@ export default function RohrbachSite() {
             </div>
 
             <div className="mt-4 flex items-center justify-between gap-3 px-2 pb-2 text-white">
-              <button type="button" onClick={goToPrev} disabled={!canGoPrev} className="rounded-full border border-white/20 bg-white/5 p-3 disabled:cursor-not-allowed disabled:opacity-40">
-                <ChevronLeft size={18} />
+              <button type="button" onClick={goToPrev} disabled={!canGoPrev} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40">
+                Previous
               </button>
               <p className="text-sm text-slate-200">{galleryIndex + 1} / {galleryImages.length}</p>
-              <button type="button" onClick={goToNext} disabled={!canGoNext} className="rounded-full border border-white/20 bg-white/5 p-3 disabled:cursor-not-allowed disabled:opacity-40">
-                <ChevronRight size={18} />
+              <button type="button" onClick={goToNext} disabled={!canGoNext} className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40">
+                Next
               </button>
             </div>
           </div>
         </div>
       )}
     </main>
+    </MotionConfig>
   );
 }
