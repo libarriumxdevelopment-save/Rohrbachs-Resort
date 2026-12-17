@@ -1,5 +1,6 @@
 import { siteUrlFor } from '@/lib/site-url';
 import RohrbachSite from '@/components/rohrbach-site';
+import { facebookProfile } from '@/lib/resort-contact';
 
 const resortImageUrl = siteUrlFor('/images/resort/drone_view3.webp');
 const resortStructuredData = {
@@ -12,6 +13,7 @@ const resortStructuredData = {
   url: siteUrlFor('/'),
   image: resortImageUrl,
   telephone: '+639971966647',
+  sameAs: [facebookProfile],
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Sitio Opao, Barangay IV',

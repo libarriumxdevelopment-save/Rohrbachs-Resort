@@ -4,6 +4,7 @@ import Image from 'next/image';
 import BookingForm from './booking-form';
 import ContactChat from './contact-chat';
 import { resortPhone as phoneNumber, directions as mapUrl } from '@/lib/guest-dashboard';
+import { facebookProfile, whatsappChat } from '@/lib/resort-contact';
 import { MotionConfig, motion } from 'framer-motion';
 import {
   Baby,
@@ -153,10 +154,10 @@ const galleryImages = [
 const guestInfo = [
   'Pets are allowed.',
   'Additional person: ₱500 per person.',
-  'No entrance fee when renting a house or staying overnight.',
+  'Free entrance when renting a house or staying overnight.',
   'No corkage fee.',
   'Guests may bring their own food.',
-  'Children aged 12 and below are free of entrance fee.',
+  'Free entrance for children aged 12 and under.',
   'Grill available upon request.',
   'Soaps, shampoos, and toiletries are not provided.',
 ];
@@ -261,9 +262,7 @@ export default function RohrbachSite() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0B2F3A]/80 backdrop-blur-md">
         <div className="container-shell flex items-center justify-between py-4">
           <a href="#home" className="flex items-center gap-3 text-white">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-lg font-bold text-gold">
-              R
-            </div>
+            <Image src="/resort-logo.svg" alt="" width={44} height={44} className="shrink-0" />
             <div>
               <p className="font-serif text-xl leading-none text-white">Rohrbach&apos;s</p>
               <p className="text-[10px] uppercase tracking-[0.3em] text-white/70">Beach Resort</p>
@@ -386,11 +385,11 @@ export default function RohrbachSite() {
             transition={{ duration: 0.5 }}
           >
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-teal">About the resort</p>
-            <h2 className="section-title">Your Tropical Escape Awaits</h2>
+            <h2 className="section-title">A White Sand Beach in Sipalay</h2>
             <p className="mt-6 text-lg leading-8 text-slate-600">
-              Welcome to Rohrbach&apos;s Beach Resort! Escape the everyday and enjoy your time at our charming resort in Sipalay City,
-              Negros Occidental. Whether you&apos;re planning a family vacation, barkada getaway, romantic escape, or outdoor adventure,
-              we have the perfect place for you.
+              Stay by the white sand beach at Rohrbach&apos;s Beach Resort in Sipalay City, Negros Occidental.
+              Book a house for a family vacation or barkada getaway, pitch a tent near the shore, or arrange an island-hopping trip.
+              At the end of the day, enjoy a beautiful sunset from the beachfront dining area.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -761,6 +760,10 @@ export default function RohrbachSite() {
                 <Compass size={18} /> Get Directions
               </a>
             </div>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-white">
+              <a href={whatsappChat} className="underline underline-offset-4">WhatsApp · 0906 746 3910</a>
+              <a href={facebookProfile} className="underline underline-offset-4">Facebook / Messenger</a>
+            </div>
           </motion.div>
 
           <motion.div
@@ -781,9 +784,7 @@ export default function RohrbachSite() {
         <div className="container-shell grid gap-8 lg:grid-cols-[1.2fr_0.9fr_0.9fr_1.1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D5E0DD] bg-white text-lg font-bold text-ocean">
-                R
-              </div>
+              <Image src="/resort-logo.svg" alt="" width={48} height={48} className="shrink-0" />
               <div>
                 <p className="font-serif text-2xl text-ocean">Rohrbach&apos;s Beach Resort</p>
               </div>
@@ -812,6 +813,8 @@ export default function RohrbachSite() {
               <a href={`sms:${phoneNumber}`} className="inline-flex items-center gap-2 hover:text-ocean">
                 <MessageSquareText size={18} /> Text for bookings
               </a>
+              <a href={whatsappChat} className="block hover:text-ocean">WhatsApp · 0906 746 3910</a>
+              <a href={facebookProfile} className="block hover:text-ocean">Facebook / Messenger</a>
             </div>
           </div>
 
