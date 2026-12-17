@@ -5,9 +5,20 @@ const vercelProductionUrl =
     ? `https://${productionHost}`
     : undefined;
 
-const publicUrl = configuredUrl || vercelProductionUrl;
+function publicOrigin(value?: string) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol) || url.hostname === 'your-resort-domain.com') {
+      return undefined;
+    }
+    return url.origin;
+  } catch {
+    return undefined;
+  }
+}
 
-export const siteUrl = publicUrl ? new URL(publicUrl).origin : undefined;
+export const siteUrl = publicOrigin(configuredUrl) ?? publicOrigin(vercelProductionUrl);
 
 export function siteUrlFor(path: string) {
   return siteUrl ? new URL(path, siteUrl).toString() : undefined;

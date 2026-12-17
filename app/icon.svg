@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Rohrbach’s Beach Resort lighthouse</title>
+  <rect width="64" height="64" rx="14" fill="#164E63"/>
+  <circle cx="46" cy="17" r="7" fill="#D6B477"/>
+  <path fill="#FFFCF7" d="m17 20 10-9 10 9zm4 3h12v6H21zm1 10h10l3 12H19z"/>
+  <path d="M7 49q6-6 13-2t13 1 13-1 11-1M10 56q6-4 12-1t12 1 13-2 7 0" fill="none" stroke="#F5EBDD" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

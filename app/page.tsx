@@ -5,6 +5,7 @@ const resortImageUrl = siteUrlFor('/images/resort/drone_view3.webp');
 const resortStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Hotel',
+  '@id': siteUrlFor('/#resort'),
   name: "Rohrbach's Beach Resort",
   description:
     'A family-friendly beach resort with beachfront accommodation, camping, dining, and island hopping in Sipalay City, Negros Occidental.',
@@ -60,8 +61,24 @@ export const metadata: import('next').Metadata = {alternates:{canonical:siteUrlF
 };
 
 export default function Home() {
-  return <><RohrbachSite /><script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(resortStructuredData) }}
-        /></>;
+  const structuredData = [
+    resortStructuredData,
+    ...(siteUrlFor('/') ? [{
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: resortStructuredData.name,
+      url: siteUrlFor('/'),
+      publisher: { '@id': resortStructuredData['@id'] },
+    }] : []),
+  ];
+
+  return (
+    <>
+      <RohrbachSite />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+      />
+    </>
+  );
 }

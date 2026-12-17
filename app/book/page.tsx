@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import BookingForm from '@/components/booking-form';
 import { siteUrlFor } from '@/lib/site-url';
@@ -6,9 +7,25 @@ import { siteUrlFor } from '@/lib/site-url';
 const title = 'Request a stay in Sipalay';
 const description = 'Request dates for the Stone House, Parola House or Villa at Rohrbach’s Beach Resort in Sipalay. The reservations team will contact you to confirm availability.';
 const shareImage = siteUrlFor('/images/resort/beach_view1.webp');
-export const metadata = {title, description, alternates:{canonical:siteUrlFor('/book')},
-  openGraph:{title,description,url:siteUrlFor('/book'),images:shareImage ? [shareImage] : undefined},
-  twitter:{card:'summary_large_image',title,description}};
+const siteName = "Rohrbach's Beach Resort";
+const shareTitle = `${title} | ${siteName}`;
+const images = shareImage ? [{ url: shareImage, alt: 'White sand beach at the resort in Sipalay City' }] : undefined;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: siteUrlFor('/book') },
+  openGraph: {
+    type: 'website',
+    locale: 'en_PH',
+    siteName,
+    title: shareTitle,
+    description,
+    url: siteUrlFor('/book'),
+    images,
+  },
+  twitter: { card: 'summary_large_image', title: shareTitle, description, images },
+};
 
 export default async function Book({searchParams}:{searchParams:Promise<{stay?:string}>}) {
   const {stay} = await searchParams;
